@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刘若愚 - 视觉创作者</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --bg-primary: #0A0A0A;
+            --bg-secondary: #121212;
+            --accent-pink: #FF3D71;
+            --accent-blue: #00E5FF;
+            --text-primary: #F5F5F5;
+            --text-secondary: #AAAAAA;
+            --card-bg: #1A1A1A;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* 粒子背景 */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        
+        /* 动态网格背景 */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(18, 18, 18, 0.9) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(18, 18, 18, 0.9) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 30px 30px; }
+        }
+        
+        /* 浮动几何形状 */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-pink), var(--accent-blue));
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+        
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        .shape:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            left: 70%;
+            animation-delay: 6s;
+        }
+        
+        .shape:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            top: 70%;
+            left: 40%;
+            animation-delay: 8s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        /* 顶部引导区 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .warning {
+            position: absolute;
+            top: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: color 0.3s, transform 0.1s;
+        }
+        
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-blue);
+            margin-bottom: 30px;
+            opacity: 0.7;
+            transition: opacity 1s, transform 3s;
+            overflow: hidden;
+            background: linear-gradient(45deg, #1a1a2e, #16213e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            color: var(--accent-blue);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .avatar::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, var(--accent-pink), var(--accent-blue), var(--accent-pink));
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .avatar:hover::before {
+            opacity: 1;
+            animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .avatar.animate {
+            opacity: 1;
+            transform: rotateY(360deg);
+        }
+        
+        .name {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+        }
+        
+        .name::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-blue));
+            transition: width 0.5s;
+        }
+        
+        .name:hover::after {
+            width: 100%;
+        }
+        
+        .name span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            opacity: 0;
+            margin-bottom: 30px;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-secondary);
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: bounce 2s infinite;
+        }
+        
+        .scroll-indicator i {
+            margin-top: 5px;
+            font-size: 20px;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+        
+        /* 个人基础信息区 */
+        .about {
+            padding: 100px 10%;
+            background-color: var(--bg-primary);
+            position: relative;
+        }
+        
+        .about::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--text-secondary), transparent);
+        }
+        
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 20px;
+            height: 2px;
+            background-color: var(--accent-pink);
+            transition: width 0.3s;
+        }
+        
+        .section-title:hover::after {
+            width: 100%;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+        
+        .info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateX(-50px);
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        
+        .info-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .info-item i {
+            font-size: 20px;
+            color: var(--accent-blue);
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+        
+        .hobbies span {
+            cursor: pointer;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .hobbies span::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-blue);
+            transition: width 0.3s;
+        }
+        
+        .hobbies span:hover::after {
+            width: 100%;
+        }
+        
+        .hobbies span:hover {
+            color: var(--accent-blue);
+        }
+        
+        .tagline {
+            margin-top: 30px;
+            font-size: 18px;
+            opacity: 0;
+            padding: 15px;
+            border-left: 3px solid var(--accent-pink);
+            background: rgba(255, 61, 113, 0.05);
+        }
+        
+        .skills {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            height: 300px;
+        }
+        
+        .skill-tag {
+            position: absolute;
+            background-color: var(--accent-pink);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            opacity: 0;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-tag:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .skill-tag:nth-child(even) {
+            background-color: var(--accent-blue);
+        }
+        
+        /* 摄影作品展示区 */
+        .portfolio {
+            padding: 100px 0;
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+        }
+        
+        .portfolio::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0, 229, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .carousel-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .carousel {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            transform-style: preserve-3d;
+            animation: autoRotate 20s infinite linear;
+        }
+        
+        .photo {
+            position: absolute;
+            width: 300px;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            transition: transform 0.3s, border 0.3s, filter 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+        
+        .photo.active {
+            border: 3px solid var(--accent-blue);
+            filter: brightness(1.2);
+        }
+        
+        .photo-title {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .photo:hover .photo-title {
+            opacity: 1;
+        }
+        
+        @keyframes autoRotate {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        /* 时间线部分 */
+        .timeline {
+            padding: 100px 10%;
+            background-color: var(--bg-primary);
+            position: relative;
+        }
+        
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-pink), var(--accent-blue));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--accent-blue);
+            border: 4px solid var(--bg-primary);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: var(--accent-pink);
+            margin-bottom: 5px;
+        }
+        
+        /* 联系方式区 */
+        .contact {
+            padding: 100px 10%;
+            background-color: var(--bg-primary);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .contact-card {
+            background-color: rgba(26, 26, 26, 0.7); /* 降低透明度 */
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s, background-color 0.3s;
+            opacity: 0;
+            transform: translateY(50px);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px); /* 添加毛玻璃效果 */
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-blue));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .contact-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(37, 37, 37, 0.8);
+        }
+        
+        .contact-icon {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .contact-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* 黑白宽幅照片区域 */
+        .bw-photo-section {
+            margin-top: 80px;
+            padding: 0 10%;
+        }
+        
+        .bw-photo {
+            width: 100%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%) contrast(1.2);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            transition: filter 0.5s ease;
+        }
+        
+        .bw-photo:hover {
+            filter: grayscale(50%) contrast(1.1);
+        }
+        
+        .bw-photo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 100%);
+        }
+        
+        /* 传送门按钮 */
+        .portal-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #FF9CDA, #FF6B9C);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(255, 107, 156, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .portal-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 107, 156, 0.6);
+        }
+        
+        /* 兽设展示区 */
+        .furry-portal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .furry-portal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .portal-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FFE6F0, #FFD1DC, #FFF0F5);
+            z-index: -1;
+        }
+        
+        .portal-content {
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .close-portal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #FF9CDA;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .close-portal:hover {
+            background: #FF6B9C;
+            transform: rotate(90deg);
+        }
+        
+        .portal-title {
+            text-align: center;
+            color: #FF6B9C;
+            font-size: 36px;
+            margin-bottom: 30px;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        .furry-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .furry-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .furry-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .furry-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-color: #FFE6F0; /* 图片加载前的背景色 */
+        }
+        
+        .furry-info {
+            padding: 20px;
+        }
+        
+        .furry-info h3 {
+            color: #FF6B9C;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        
+        .furry-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .video-container {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+        }
+        
+        .furry-video {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            background-color: #FFE6F0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #FF6B9C;
+            font-size: 18px;
+            overflow: hidden;
+        }
+        
+        .furry-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .footer {
+            padding: 50px 10%;
+            text-align: center;
+            color: #333;
+            font-size: 14px;
+            background-color: var(--bg-primary);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+        
+        .footer-text {
+            display: inline-block;
+            margin: 0 10px;
+            position: relative;
+        }
+        
+        .footer-text::after {
+            content: '•';
+            position: absolute;
+            right: -15px;
+            color: var(--accent-blue);
+        }
+        
+        .footer-text:last-child::after {
+            display: none;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .name {
+                font-size: 48px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .carousel {
+                width: 200px;
+                height: 280px;
+            }
+            
+            .photo {
+                width: 200px;
+                height: 280px;
+            }
+            
+            .portfolio {
+                height: 400px;
+            }
+            
+            .timeline-container::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .furry-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .portal-content {
+                padding: 20px;
+            }
+            
+            .portal-title {
+                font-size: 28px;
+            }
+            
+            .furry-video {
+                height: 250px;
+            }
+            
+            .bw-photo {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <div id="particles-js"></div>
+    
+    <!-- 动态网格背景 -->
+    <div class="grid-bg" id="gridBg"></div>
+    
+    <!-- 浮动几何形状 -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    
+    <!-- 顶部引导区 -->
+    <section class="hero" id="hero">
+        <div class="warning" id="warning">⚠️ 小心滚动！交互超丝滑～</div>
+        <div class="avatar" id="avatar">
+            <img src="zwjs/zipaitouxiang.jpg" alt="" width="165" height="165" style="border-radius: 50%; object-fit: cover;">
+        </div>
+        <h1 class="name" id="name">
+            <span>刘</span><span>若</span><span>愚</span>
+        </h1>
+        <p class="subtitle" id="subtitle">视觉创作者 | 摄影爱好者</p>
+        <div class="scroll-indicator">
+            向下滚动探索
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    
+    <!-- 个人基础信息区 -->
+    <section class="about" id="about">
+        <h2 class="section-title">关于我</h2>
+        <div class="about-content">
+            <div class="info">
+                <div class="info-item">
+                    <i class="fas fa-birthday-cake"></i>
+                    <div>出生日期：2010.2.3 <span style="color: var(--accent-pink); margin-left: 10px;">15 岁视觉创作者</span></div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-heart"></i>
+                    <div class="hobbies">
+                        爱好：<span>摄影</span>，<span>数字制作</span>，<span>平面设计</span>，<span>网站制作</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>学校：许慎高中</div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-trophy"></i>
+                    <div>成就：宣传部部长</div>
+                </div>
+                <p class="tagline">我大步向前，身后尽是不值一提！</p>
+            </div>
+            <div class="skills" id="skills">
+                <!-- 技能标签将通过JS动态生成 -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- 摄影作品展示区 -->
+    <section class="portfolio" id="portfolio">
+        <div class="carousel-container" id="carouselContainer">
+            <div class="carousel" id="carousel">
+                <!-- 摄影作品将通过JS动态生成 -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- 时间线部分 -->
+    <section class="timeline" id="timeline">
+        <h2 class="section-title">無限進步！！！</h2>
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">2022</div>
+                    <h3>接触摄影美学</h3>
+                    <p>审美积累开始奠定</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">2023</div>
+                    <h3>大胆实践</h3>
+                    <p>不要在意手机屏幕别人给你的信息，应该多用它后面的东西来记录世界</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">2024</div>
+                    <h3>接触数字制作</h3>
+                    <p>开始接触并自学 HTML、CSS和JavaScript，对网页制作产生浓厚兴趣，同时开始向高阶 Ae 努力，Ps，Pr 和 Ai 技术进步</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">2025</div>
+                    <h3>向 AI 大模型探究，深度求索</h3>
+                    <p>在电脑终端部署第一个本地 AI 模型 iflow</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 联系方式区 -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">联系我</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon" style="color: var(--accent-pink);">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div class="contact-info">17639501060</div>
+                <div class="contact-btn" id="callBtn">一键拨打</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon" style="color: var(--accent-blue);">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-info">2635160165@qq.com</div>
+                <div class="contact-btn" id="emailBtn">发送邮件</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon" style="color: #FB7299;">
+                    <i class="fab fa-bilibili"></i>
+                </div>
+                <div class="contact-info">UID: 3494365624273854</div>
+                <div class="contact-btn" id="bilibiliBtn">访问主页</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon" style="color: white;">
+                    <i class="fab fa-github"></i>
+                </div>
+                <div class="contact-info">himyyrt</div>
+                <div class="contact-btn" id="githubBtn">查看代码</div>
+            </div>
+        </div>
+        
+        <!-- 黑白宽幅照片 -->
+        <div class="bw-photo-section">
+            <div class="bw-photo" style="background-image: url('zwjs/heibaizipai.jpg')"></div>
+        </div>
+    </section>
+    
+    <!-- 传送门按钮 -->
+    <div class="portal-btn" id="portalBtn">
+        <i class="fas fa-paw"></i>
+        <span>兽设传送门</span>
+    </div>
+    
+    <!-- 兽设展示区 -->
+    <div class="furry-portal" id="furryPortal">
+        <div class="portal-bg"></div>
+        <div class="portal-content">
+            <div class="close-portal" id="closePortal">
+                <i class="fas fa-times"></i>
+            </div>
+            <h2 class="portal-title">次元博客</h2>
+            <div class="furry-gallery">
+                <!-- 图片位置1 - 替换为您的兽设图片 -->
+                <div class="furry-card">
+                    <div class="furry-img" style="background-image: url('zwjs/fengchun.jpg')"></div>
+                    <div class="furry-info">
+                        <h3>逢春</h3>
+                        <p>报道先生归地，杏花春雨江南。</p>
+                    </div>
+                </div>
+                
+                <!-- 图片位置2 - 替换为您的兽设图片 -->
+                <div class="furry-card">
+                    <div class="furry-img" style="background-image: url('zwjs/shengxia.jpg')"></div>
+                    <div class="furry-info">
+                        <h3>盛夏</h3>
+                        <p>叶上初阳干宿雨，水面清圆。</p>
+                    </div>
+                </div>
+                
+                <!-- 图片位置3 - 替换为您的兽设图片 -->
+                <div class="furry-card">
+                    <div class="furry-img" style="background-image: url('zwjs/shenqiu.jpg')"></div>
+                    <div class="furry-info">
+                        <h3>深秋</h3>
+                        <p>秋风清，秋月明。
+                           落叶聚还散，寒鸦栖复惊。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 视频位置 - 替换为您的兽设视频 -->
+                <div class="video-container">
+                    <div class="furry-video">
+                        <video controls>
+                            <source src="zwjs/yue.mp4" type="video/mp4">
+                            您的浏览器不支持视频播放
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="footer">
+        <span class="footer-text">Be Creative!</span>
+        <span class="footer-text">Be Cool!</span>
+        <span class="footer-text">Be Yourself!</span>
+    </footer>
+
+    <!-- 引入粒子库 -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // 初始化粒子背景
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#00E5FF" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#FF3D71",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            }
+        });
+
+        // 初始化函数
+        document.addEventListener('DOMContentLoaded', function() {
+            // 网格背景跟随鼠标移动
+            const gridBg = document.getElementById('gridBg');
+            document.addEventListener('mousemove', function(e) {
+                const x = (e.clientX / window.innerWidth - 0.5) * 2;
+                const y = (e.clientY / window.innerHeight - 0.5) * 2;
+                gridBg.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`;
+            });
+            
+            // 警告文字跟随鼠标轻微移动
+            const warning = document.getElementById('warning');
+            document.addEventListener('mousemove', function(e) {
+                const x = (e.clientX / window.innerWidth - 0.5) * 10;
+                const y = (e.clientY / window.innerHeight - 0.5) * 10;
+                warning.style.transform = `translate(${x}px, ${y}px)`;
+            });
+            
+            warning.addEventListener('mouseover', function() {
+                warning.style.color = '#FF3D71';
+            });
+            
+            warning.addEventListener('mouseout', function() {
+                warning.style.color = '#AAAAAA';
+            });
+            
+            // 头像动画
+            const avatar = document.getElementById('avatar');
+            setTimeout(() => {
+                avatar.classList.add('animate');
+            }, 500);
+            
+            // 姓名逐字动画
+            const nameSpans = document.querySelectorAll('.name span');
+            nameSpans.forEach((span, index) => {
+                setTimeout(() => {
+                    span.style.opacity = '1';
+                    span.style.transform = 'translateY(0)';
+                    span.style.transition = 'opacity 0.5s, transform 0.5s';
+                }, 500 + index * 200);
+            });
+            
+            // 副标题动画
+            setTimeout(() => {
+                const subtitle = document.getElementById('subtitle');
+                subtitle.style.opacity = '1';
+                subtitle.style.transition = 'opacity 1s';
+            }, 1500);
+            
+            // 滚动时顶部区域收起
+            window.addEventListener('scroll', function() {
+                const hero = document.getElementById('hero');
+                const scrollY = window.scrollY;
+                
+                if (scrollY > 50) {
+                    hero.style.transform = `translateY(${-scrollY/5}px)`;
+                    hero.style.opacity = `${1 - scrollY/500}`;
+                } else {
+                    hero.style.transform = 'translateY(0)';
+                    hero.style.opacity = '1';
+                }
+            });
+            
+            // 技能标签生成
+            const skills = [
+                '摄影', 'Vue网站开发', 'PS平面设计', '数字制作', 
+                'HTML/CSS', 'JavaScript', 'UI/UX设计', '视频剪辑',
+                'After Effects', 'Premiere Pro', 'Lightroom'
+            ];
+            
+            const skillsContainer = document.getElementById('skills');
+            
+            skills.forEach((skill, index) => {
+                const tag = document.createElement('div');
+                tag.className = 'skill-tag';
+                tag.textContent = skill;
+                
+                // 随机位置
+                const left = Math.random() * 80+ 20;
+                const top = Math.random() * 80+ 20;
+                
+                tag.style.left = `${left}%`;
+                tag.style.top = `${top}%`;
+                
+                // 浮动动画
+                tag.style.animation = `float 3s infinite ${index * 0.3}s`;
+                
+                // 点击事件
+                tag.addEventListener('click', function() {
+                    const messages = {
+                        '摄影': '擅长风景 / 人像摄影',
+                        'Vue网站开发': '熟悉Vue.js框架，能够开发响应式单页应用',
+                        'PS平面设计': '精通Photoshop，能够完成海报、封面等设计',
+                        '数字制作': '掌握多种数字媒体制作工具，包括After Effects等',
+                        'HTML/CSS': '熟练掌握HTML5和CSS3，能够实现复杂布局',
+                        'JavaScript': '熟悉原生JS及ES6+特性，能够实现交互效果',
+                        'UI/UX设计': '了解用户体验设计原则，能够设计友好界面',
+                        '视频剪辑': '能够使用Premiere等工具完成视频剪辑与后期',
+                        'After Effects': '能够制作简单的动态图形和特效',
+                        'Premiere Pro': '能够完成视频剪辑、配音和基础调色',
+                        'Lightroom': '能够进行照片后期处理和调色'
+                    };
+                    
+                    alert(messages[skill]);
+                    
+                    // 放大效果
+                    this.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 300);
+                });
+                
+                skillsContainer.appendChild(tag);
+                
+                // 延迟显示
+                setTimeout(() => {
+                    tag.style.opacity = '1';
+                    tag.style.transition = 'opacity 0.5s';
+                }, 1000 + index * 200);
+            });
+            
+            // 添加浮动动画
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes float {
+                    0%, 100% { transform: translateY(0); }
+                    50% { transform: translateY(-5px); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // 信息项动画
+            const infoItems = document.querySelectorAll('.info-item');
+            infoItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateX(0)';
+                    item.style.transition = 'opacity 0.5s, transform 0.5s';
+                }, 1500 + index * 200);
+            });
+            
+            // 标语动画
+            setTimeout(() => {
+                const tagline = document.querySelector('.tagline');
+                tagline.style.opacity = '1';
+                tagline.style.transition = 'opacity 0.5s';
+            }, 2300);
+            
+            // 摄影作品轮播
+            const carousel = document.getElementById('carousel');
+            
+            // 摄影作品数据 - 替换为您自己的图片URL
+            const photos = [
+                { 
+                    id: 1, 
+                    title: '花伞',
+                    // 替换为您的图片URL
+                    url: 'zwjs/san.jpg'
+                },
+                { 
+                    id: 2, 
+                    title: '落日',
+                    url: 'zwjs/luori.jpg'
+                },
+                { 
+                    id: 3, 
+                    title: '水墨',
+                    url: 'zwjs/shuimo.jpg'
+                },
+                { 
+                    id: 4, 
+                    title: '自然',
+                    url: 'zwjs/shu.jpg'
+                },
+                { 
+                    id: 5, 
+                    title: '丁达尔',
+                    url: 'zwjs/dingdaer.jpg'
+                },
+                { 
+                    id: 6, 
+                    title: '千重山',
+                    url: 'zwjs/qianchongshan.jpg'
+                }
+            ];
+            
+            // 生成摄影作品
+            photos.forEach((photo, index) => {
+                const photoElement = document.createElement('div');
+                photoElement.className = 'photo';
+                photoElement.style.backgroundImage = `url('${photo.url}')`;
+                photoElement.innerHTML = `
+                    <div class="photo-title">${photo.title}</div>
+                `;
+                
+                // 计算3D位置
+                const angle = (index / photos.length) * 360;
+                const radius = 400; // 滚筒半径
+                
+                photoElement.style.transform = `
+                    rotateY(${angle}deg)
+                    translateZ(${radius}px)
+                `;
+                
+                carousel.appendChild(photoElement);
+            });
+            
+            // 双击全屏查看
+            carousel.addEventListener('dblclick', function(e) {
+                if (e.target.classList.contains('photo')) {
+                    alert('全屏查看功能 - 在实际应用中这里会显示高清大图');
+                }
+            });
+            
+            // 时间线动画
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                            entry.target.style.transition = 'opacity 0.5s, transform 0.5s';
+                        }, index * 300);
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            timelineItems.forEach(item => {
+                timelineObserver.observe(item);
+            });
+            
+            // 联系方式卡片动画
+            const contactCards = document.querySelectorAll('.contact-card');
+            const contactObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                            entry.target.style.transition = 'opacity 0.5s, transform 0.5s';
+                        }, index * 300);
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            contactCards.forEach(card => {
+                contactObserver.observe(card);
+            });
+            
+            // 联系方式按钮功能
+            document.getElementById('callBtn').addEventListener('click', function() {
+                if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                    window.location.href = 'tel:17639501060';
+                } else {
+                    alert('请在移动设备上使用一键拨打功能');
+                }
+            });
+            
+            document.getElementById('emailBtn').addEventListener('click', function() {
+                window.location.href = 'mailto:2635160165@qq.com';
+            });
+            
+            document.getElementById('bilibiliBtn').addEventListener('click', function() {
+                window.open('https://space.bilibili.com/3494365624273854', '_blank');
+            });
+            
+            document.getElementById('githubBtn').addEventListener('click', function() {
+                window.open('https://github.com/himyyrt', '_blank');
+            });
+            
+            // 传送门功能
+            const portalBtn = document.getElementById('portalBtn');
+            const furryPortal = document.getElementById('furryPortal');
+            const closePortal = document.getElementById('closePortal');
+            
+            // 打开传送门
+            portalBtn.addEventListener('click', function() {
+                furryPortal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // 防止背景滚动
+            });
+            
+            // 关闭传送门
+            closePortal.addEventListener('click', function() {
+                furryPortal.classList.remove('active');
+                document.body.style.overflow = 'auto'; // 恢复滚动
+            });
+            
+            // 点击背景关闭
+            furryPortal.addEventListener('click', function(e) {
+                if (e.target === furryPortal) {
+                    furryPortal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
